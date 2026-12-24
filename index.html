@@ -14,8 +14,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <style>
+@font-face{font-family:"Baloo 2";src:url(baloo2.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{color-scheme:light;--ink:#33200f;--paper:#fffdf6;--red:#e5402b;--redd:#a92413;--sky:#35b8d0;--sun:#ffc933;--soft:#f6e9cc}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -37,6 +37,19 @@ button:focus-visible,input:focus-visible{outline:4px solid #1668d8;outline-offse
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
+<!-- Visible seulement si le jeu ne démarre pas (affiché en CSS au bout de 4 s, retiré par le jeu dès qu'il est prêt) -->
+<style>
+#souci{position:fixed;z-index:50;left:16px;right:16px;top:90px;max-width:620px;margin:0 auto;background:var(--paper);border-radius:26px;padding:20px 24px;opacity:0;animation:souci 0s 4s forwards!important}
+#souci p{margin-top:8px}#souci code{font:14px/1.4 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+@keyframes souci{to{opacity:1}}
+</style>
+<div id="souci"><h2>Le jeu ne démarre pas</h2>
+<p>Il doit être ouvert dans Safari avec son adresse internet (https://…), pas depuis l'app Fichiers ni depuis un aperçu.</p>
+<p>Si c'est déjà le cas, fermez-le puis rouvrez-le. <code id="detail"></code></p></div>
+<script>
+// Code volontairement très simple : il doit marcher même si le reste du jeu échoue.
+window.onerror=function(m,f,l,c){var d=document.getElementById('detail');if(d&&!d.textContent)d.textContent='Détail technique : '+m+' (ligne '+l+', colonne '+c+', version 8) '+navigator.userAgent};
+</script>
 
 <style>
 #home h1{font-size:clamp(34px,6.2vw,68px);color:#fff;text-align:center;text-shadow:0 4px 0 #17798c;padding:0 56px;text-wrap:balance}
@@ -161,7 +174,8 @@ button:focus-visible,input:focus-visible{outline:4px solid #1668d8;outline-offse
 <div id="ask" role="dialog" aria-label="Remettre les points à zéro"><div><h2>Effacer tous les points ?</h2><div class="row" style="margin-top:20px"><button class="big" id="yes">Oui, effacer</button><button class="alt" id="no">Non</button></div></div></div>
 
 <script>
-{
+(function(){
+'use strict';
 const $=i=>document.getElementById(i), rnd=n=>Math.floor(Math.random()*n), any=a=>a[rnd(a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -196,7 +210,7 @@ const ENV=[
  {w:'ciel',n:'le ciel bleu',base:'aircalme',alt:['dos','face','nuage'],sky:['#3f9fe6','#cdeefc'],hill:['#8cc97a','#6bb257']},
  {w:'ciel',n:"le ciel d'orage",base:'aircalme',alt:['pluie','face','nuage','pluie'],sky:['#6684ad','#c6d6e4'],hill:['#7fa28c','#5f8671']},
  {w:'ciel',n:'le ciel du soir',base:'aircalme',alt:['dos','nuage','face'],sky:['#f0785a','#ffe0a0'],hill:['#b0709a','#8a5486']}];
-ENV.forEach(e=>e.w??='terre');
+ENV.forEach(e=>{if(!e.w)e.w='terre'});
 
 /* ───────── ANIMAUX ─────────
  v  : vitesse de pointe (km/h)   s : allure tenue longtemps (km/h)
@@ -562,7 +576,7 @@ const name=i=>S.p[i].n.trim()||'Joueur '+(i+1);
 
 /* ───────── SON ───────── */
 let ac,noise;
-const audio=()=>{try{ac??=new(window.AudioContext||webkitAudioContext)();if(ac.state!=='running')ac.resume();
+const audio=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();
   if(!noise){noise=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)}}catch(e){}};
 const tone=(f,t=0,d=.18,v=.16,ty='triangle')=>{if(!S.snd||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)};
 const hit=(f,v)=>{if(!S.snd||!ac||!noise)return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;b.type='bandpass';b.frequency.value=f;g.gain.value=v;s.connect(b).connect(g).connect(ac.destination);s.start(0,0,.12)};
@@ -610,7 +624,7 @@ function relief(c,pentes){const br=new Float32Array(NZ+1);for(const q of pentes)
 /* Profils : z = +1 pur sprinteur, -1 pur marathonien (d'après le rapport entre vitesse de pointe et allure tenue).
    Ce qu'un animal gagne au départ, il le perd à la fin ; seules quelques exceptions réelles sont bonnes dans les deux. */
 const groupe=a=>a.d.ins?'insecte':a.w, DOUBLES=['pronghorn','thon','pigeon'];
-{const G={};A.forEach(a=>(G[groupe(a)]??=[]).push(a));
+{const G={};A.forEach(a=>{const k=groupe(a);(G[k]=G[k]||[]).push(a)});
  for(const k in G){const L=G[k],n=L.length,rang=(cle,val)=>[...L].sort((a,b)=>val(a)-val(b)).forEach((a,i)=>a[cle]=n>1?i/(n-1)*2-1:0);
   rang('z',a=>a.v/a.s);L.forEach(a=>{const b=DOUBLES.includes(a.id)?.3:0;a.pt=a.z+b;a.en=b-a.z;a.moy=Math.log(a.v*a.s)/2});
   const note=val=>{const v=L.map(val),m=v.reduce((p,q)=>p+q)/n,e=Math.max(.05,Math.sqrt(v.reduce((p,q)=>p+(q-m)**2,0)/n));return v.map(q=>clamp((q-m)/e,-1.7,1.7))};
@@ -634,12 +648,12 @@ function cinq(pool,c){const U=330*c.dur/c.D,tr=pool.map(a=>{const q=[];simulate(
   return{bs,L:best.map(o=>o.a)}}
 
 function newCourse(){for(let essai=0;;essai++){const c=tirage(essai);if(c)return c}}
-let Tir=null;
+let Tir=null;const tirIns=()=>Tir===null?(Tir=Math.random()):Tir;
 function tirage(essai){
   // un « sac » de 4 mondes mélangés : 2 courses sur terre, 1 en mer, 1 dans le ciel
   if(!S.sac.length)S.sac=shuffle(['terre','terre','mer','ciel']);const w=S.sac[S.sac.length-1],avant=S.env;
   // une course du ciel sur trois environ est réservée aux insectes, jamais deux de suite
-  const ins=w==='ciel'&&!S.ins&&(Tir??=Math.random())<.45;
+  const ins=w==='ciel'&&!S.ins&&tirIns()<.45;
   let ei;do ei=rnd(ENV.length);while(ei===avant||ENV[ei].w!==w);const env=ENV[ei];
   const D=any(ins?[200,400,600,800]:w==='ciel'?[600,1000,1500,2000,3000,4000]:[200,400,600,800,1000,1500,2000]), kinds=shuffle([...new Set(env.alt)]).slice(0,w==='terre'?1+rnd(2):2);
   const parts=[];for(const k of kinds){const pc=any([10,15,20,25,30]),n=pc>=20?2:1;for(let i=0;i<n;i++)parts.push({k,p:pc/n})}
@@ -659,9 +673,10 @@ function tirage(essai){
   c.trio=shuffle(trio);S.last[w]=c.trio.map(a=>a.id);save();return c}
 
 /* ───────── MONDE ───────── */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,q){q=Math.min(q,w/2,h/2);this.moveTo(x+q,y);this.arcTo(x+w,y,x+w,y+h,q);this.arcTo(x+w,y+h,x,y+h,q);this.arcTo(x,y+h,x,y,q);this.arcTo(x,y,x+w,y,q);this.closePath()};
 const cv=$('world'),g=cv.getContext('2d');let W=0,Hh=0,dpr=1;
-const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;Hh=innerHeight;cv.width=W*dpr;cv.height=Hh*dpr};
-addEventListener('resize',fit);fit();
+const fit=()=>{dpr=Math.min(2,devicePixelRatio||1);W=innerWidth||document.documentElement.clientWidth||screen.width;Hh=innerHeight||document.documentElement.clientHeight||screen.height;cv.width=W*dpr;cv.height=Hh*dpr};
+addEventListener('resize',fit);addEventListener('pageshow',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));fit();
 let mode='home',R=null,parts=[],scroll=0;
 const colOf=(env,k)=>env.col?.[k]||[T[k]?.c||'#fff',T[k]?.d||'#fff'];
 
@@ -749,7 +764,7 @@ function startRace(c,owners){
   const rs=c.trio.map((a,i)=>{const rec=[];simulate(a,c,form[i],seed[i],1/60,rec);return{a,own:owners[i],rec,ph:Math.random()*6,lane:lanes[i],x:0,v:0,fresh:1,love:0}});
   rs.sort((p,q)=>p.rec.length-q.rec.length||0).forEach((r,i)=>{r.rank=i});
   const s0=c.dur*330/c.D;c.cell=85/s0;
-  R={c,rs,s0,s:s0,cam:0,cz:0,last:Math.max(2,...rs.filter(r=>r.own!=null).map(r=>r.rank)),cam:0,t:-3.4,off:.3,cnt:-1,done:0};parts=[];mode='race';
+  R={c,rs,s0,s:s0,cz:0,last:Math.max(2,...rs.filter(r=>r.own!=null).map(r=>r.rank)),cam:0,t:-3.4,off:.3,cnt:-1,done:0};parts=[];mode='race';
   $('map').innerHTML=`<div class="strip"><canvas></canvas></div>`+rs.map((r,i)=>r.own==null?`<div class="m n" id="mk${i}"></div>`:`<div class="m" id="mk${i}">${av(S.p[r.own].a)}</div>`).join('');
   strip($('map').querySelector('canvas'),c);show('race')}
 
@@ -882,7 +897,7 @@ function finish(){const rs=R.rs,PT=[3,2,1,0,0];rs.forEach((r,i)=>{if(r.own!=null
 /* ───────── BOUCLE ───────── */
 let lt=performance.now();
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
-function frame(now){const dt=Math.min(.05,(now-lt)/1000),t=now/1000;lt=now;tick(dt,t);requestAnimationFrame(frame)}
+function frame(now){const dt=Math.min(.05,(now-lt)/1000),t=now/1000;lt=now;requestAnimationFrame(frame);tick(dt,t)}
 function tick(dt,t){g.setTransform(dpr,0,0,dpr,0,0);
   if(mode==='race')raceFrame(dt,t);
   else if(mode==='home'){const m=calm.matches?0:dt*300;demo.x+=m;scroll+=m;
@@ -892,12 +907,12 @@ function tick(dt,t){g.setTransform(dpr,0,0,dpr,0,0);
       const wd=Wd(a)*sc*.42;if(sol)shadow(x,y,wd);if(sol&&m&&Math.random()<dt*14)puff(k,x-20,y,sc,demo.env);g.save();g.translate(x,sol?y:y-14-Math.sin(t*1.7+i*2)*9);g.scale(sc,sc);drawAnimal(g,a,ph*(a.d.vif?2:sol?1:.75),m?1:0);g.restore();if(k==='eau')wade(x,y,wd,sc,t)})}
   for(const m of minis){const r=calm.matches?0:m.run();m.ph+=dt*11*r;const k=mini(m.el,m.a);if(k)drawAnimal(k,m.a,r?m.ph:.4,r)}}
 
-const boot=d=>{load(d&&d.p?d:null);sndIcon();newDemo();home();requestAnimationFrame(frame)};
+const boot=d=>{load(d&&d.p?d:null);sndIcon();newDemo();home();$('souci').remove();requestAnimationFrame(frame)};
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 // jeu hors connexion, une fois hébergé sur son propre site
 if('serviceWorker'in navigator&&!window.claude&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(location.hash==='#planche'){window.__t={A,simulate,newCourse,drawAnimal,H,Wd,S,choose,mus:()=>mus,ac:()=>ac,R:()=>R,W:()=>W,sac:v=>S.sac=v}}
-}
+})();
 </script>
 </body>
 </html>

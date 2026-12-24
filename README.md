@@ -20,12 +20,17 @@ Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
 2. Toucher **Partager**, puis **Sur l'écran d'accueil**.
 3. Lancer le jeu depuis son icône : il s'ouvre en plein écran et fonctionne ensuite sans connexion.
 
+## Le jeu ne démarre pas ?
+
+Ouvrir `index.html` depuis l'app Fichiers ne fonctionne pas : l'aperçu n'exécute pas le programme du jeu. Il faut passer par l'adresse `https://…github.io/…` dans Safari.
+
 ## Fichiers
 
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Le jeu complet |
 | `manifest.json` | Nom, icônes et affichage plein écran |
+| `baloo2.woff2` | Police Baloo 2 (licence SIL OFL 1.1) |
 | `sw.js` | Fonctionnement sans connexion |
 | `apple-touch-icon.png` | Icône sur iPad et iPhone |
 | `icon-*.png` | Icônes pour les autres appareils |
