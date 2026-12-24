@@ -1,0 +1,33 @@
+# Animal race
+
+Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
+
+- 1 à 5 joueurs, avec prénom et petit monstre
+- Des courses sur terre, en mer et dans le ciel, avec terrains, montées et descentes
+- 3, 2 et 1 points pour les trois premiers
+- Voix, musique et bruitages
+
+## Mettre le jeu en ligne avec GitHub Pages
+
+1. Créer un dépôt, puis y déposer tous les fichiers de ce dossier à la racine.
+2. Ouvrir **Settings > Pages**.
+3. Choisir **Deploy from a branch**, la branche `main`, le dossier `/ (root)`, puis **Save**.
+4. Après une ou deux minutes, le jeu est disponible à l'adresse `https://VOTRE-COMPTE.github.io/NOM-DU-DEPOT/`.
+
+## Installer le jeu sur l'iPad
+
+1. Ouvrir cette adresse dans Safari.
+2. Toucher **Partager**, puis **Sur l'écran d'accueil**.
+3. Lancer le jeu depuis son icône : il s'ouvre en plein écran et fonctionne ensuite sans connexion.
+
+## Fichiers
+
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Le jeu complet |
+| `manifest.json` | Nom, icônes et affichage plein écran |
+| `sw.js` | Fonctionnement sans connexion |
+| `apple-touch-icon.png` | Icône sur iPad et iPhone |
+| `icon-*.png` | Icônes pour les autres appareils |
+
+Les prénoms et les points sont enregistrés uniquement sur l'appareil utilisé.
