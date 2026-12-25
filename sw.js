@@ -1,6 +1,6 @@
 // Animal race : garde le jeu disponible sans connexion.
 // En ligne, la dernière version est toujours chargée ; hors ligne, la copie enregistrée prend le relais.
-const CACHE = 'animal-race-8';
+const CACHE = 'animal-race-12';
 const FICHIERS = ['./', 'index.html', 'manifest.json', 'baloo2.woff2', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

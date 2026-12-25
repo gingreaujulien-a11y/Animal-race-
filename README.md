@@ -3,9 +3,11 @@
 Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
 
 - 1 à 5 joueurs, avec prénom et petit monstre
-- Des courses sur terre, en mer et dans le ciel, avec terrains, montées et descentes
-- 3, 2 et 1 points pour les trois premiers
-- Voix, musique et bruitages
+- 6 concurrents par course, toujours des animaux qui vivent dans la région (ou des personnages de contes)
+- Des courses sur terre, à la ferme, dans les arbres, en mer, dans le ciel et au pays des contes
+- 3, 2 et 1 points pour les trois premiers, avec un classement général
+- Partie sans limite, en nombre de courses ou en nombre de points
+- Musique et bruitages d'un côté, voix de l'autre, chacun avec son bouton
 
 ## Mettre le jeu en ligne avec GitHub Pages
 
