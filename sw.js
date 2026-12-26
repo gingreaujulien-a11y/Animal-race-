@@ -1,7 +1,9 @@
 // Animal race : garde le jeu disponible sans connexion.
 // En ligne, la dernière version est toujours chargée ; hors ligne, la copie enregistrée prend le relais.
-const CACHE = 'animal-race-12';
+const CACHE = 'animal-race-15';
 const FICHIERS = ['./', 'index.html', 'manifest.json', 'baloo2.woff2', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+
+const MUSIQUES = ['savane', 'ferme', 'jungle', 'ocean', 'ciel', 'contes', 'dinos'].map(n => 'musique-' + n + '.mp3');
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
@@ -11,6 +13,8 @@ self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
     .then(cles => Promise.all(cles.filter(c => c.startsWith('animal-race-') && c !== CACHE).map(c => caches.delete(c))))
     .then(() => self.clients.claim()));
+  // les musiques arrivent ensuite, sans bloquer l'installation du jeu
+  caches.open(CACHE).then(c => MUSIQUES.reduce((p, m) => p.then(() => c.add(m)).catch(() => {}), Promise.resolve()));
 });
 
 self.addEventListener('fetch', e => {

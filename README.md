@@ -4,8 +4,9 @@ Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
 
 - 1 à 5 joueurs, avec prénom et petit monstre
 - 6 concurrents par course, toujours des animaux qui vivent dans la région (ou des personnages de contes)
-- Des courses sur terre, à la ferme, dans les arbres, en mer, dans le ciel et au pays des contes
-- 3, 2 et 1 points pour les trois premiers, avec un classement général
+- Des courses sur terre, à la ferme, dans les arbres, en mer, dans le ciel, au pays des contes et chez les dinosaures
+- Points entre joueurs seulement : à 4 joueurs, 4, 3, 2 et 1 points dans leur ordre d'arrivée
+- Choix des mondes : tous, ou seulement certains, tirés ensuite au hasard
 - Partie sans limite, en nombre de courses ou en nombre de points
 - Musique et bruitages d'un côté, voix de l'autre, chacun avec son bouton
 
@@ -33,6 +34,7 @@ Ouvrir `index.html` depuis l'app Fichiers ne fonctionne pas : l'aperçu n'exécu
 | `index.html` | Le jeu complet |
 | `manifest.json` | Nom, icônes et affichage plein écran |
 | `baloo2.woff2` | Police Baloo 2 (licence SIL OFL 1.1) |
+| `musique-*.mp3` | Musiques originales, instruments FluidR3 GM (Frank Wen, licence MIT) |
 | `sw.js` | Fonctionnement sans connexion |
 | `apple-touch-icon.png` | Icône sur iPad et iPhone |
 | `icon-*.png` | Icônes pour les autres appareils |
