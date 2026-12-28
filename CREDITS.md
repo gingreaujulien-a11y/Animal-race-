@@ -15,6 +15,7 @@ Les cris et bruits de `cris.mp3` viennent d'enregistrements libres, raccourcis, 
 | 3-146965-A-5 | Zabuhailo | CC0 | http://www.freesound.org/people/Zabuhailo/sounds/146965/ |
 | 3-193767-A-47 | conleec | CC0 | http://www.freesound.org/people/conleec/sounds/193767/ |
 | 4-164243-A-26 | caculo | CC0 | http://www.freesound.org/people/caculo/sounds/164243/ |
+| 4-181599-A-26 | JulieBaka | CC0 | http://www.freesound.org/people/JulieBaka/sounds/181599/ |
 | 4-186962-A-44 | ReadeOnly | CC0 | http://www.freesound.org/people/ReadeOnly/sounds/186962/ |
 | 5-198278-A-7 | miklovan | CC0 | http://www.freesound.org/people/miklovan/sounds/198278/ |
 | 5-221567-A-22 | AlaskaRobotics | CC0 | http://www.freesound.org/people/AlaskaRobotics/sounds/221567/ |
@@ -33,6 +34,7 @@ Les cris et bruits de `cris.mp3` viennent d'enregistrements libres, raccourcis, 
 | canary_03 | MediaCollege.com | CC0 | https://www.mediacollege.com/downloads/sound-effects/animals/bird/ |
 | cat_meow | blimp66 | CC BY 3.0 | https://freesound.org/s/397661/ |
 | chicken_02 | www.bonson.ca | CC BY 3.0 | https://freesound.org/s/24967/ |
+| church_bells_02 | Jonathan Shaw (InspectorJ) | CC BY 3.0 | https://freesound.org/s/417769/ |
 | cobra_01 | N/A | CC0 | https://archive.org/details/unknowncobracobrabitewmv |
 | cow_moo_01 | JosephSardin | CC0 | https://freesound.org/s/177253/ |
 | cow_moo_02 | JosephSardin | CC0 | https://freesound.org/s/177253/ |
@@ -128,10 +130,18 @@ La collection ne précise pas la licence son par son : gardez le jeu gratuit et 
 
 ## game-sound-effects
 
-Extraits : bee-3, burp-1, frying_sizzle-1, generator-2, monkey-1, pig-2, pig-3, snore-1, bell-1, bubbles-1, car_start-1, drum-2, ground_slam-1, hammer-1, heartbeat-2, leaves-3, magic-1, magic-3, ocean_wave-2, scissors-2, seagull-2, splash-3, swim-1, twig_snap-1, twig_snap-2, whip-1, whoosh-1, whoosh-3, wind-3, rpg-audio/knifeSlice, rpg-audio/knifeSlice2, sci-fi-sounds/thrusterFire_000.
+Extraits : impact-sounds/footstep_snow_000 à 003, rpg-audio/creak1, creak2 et doorOpen_2, bee-3, burp-1, frying_sizzle-1, generator-2, monkey-1, pig-2, pig-3, snore-1, bell-1, bubbles-1, car_start-1, drum-2, ground_slam-1, hammer-1, heartbeat-2, leaves-3, magic-1, magic-3, ocean_wave-2, scissors-2, seagull-2, splash-3, swim-1, twig_snap-1, twig_snap-2, whip-1, whoosh-1, whoosh-3, wind-3, rpg-audio/knifeSlice, rpg-audio/knifeSlice2, sci-fi-sounds/thrusterFire_000.
 
 Sons CC0 réunis par Chris Wu (freesound, OpenGameArt, Kenney), https://www.npmjs.com/package/game-sound-effects.
 
 ## Créés pour le jeu
 
-Pin-pon, ambulance, soucoupe, corne de brume, sonar, radio, fanfare, cor, boîte à musique, harpe et clochettes. Instruments : FluidR3 GM (Frank Wen, licence MIT).
+Pin-pon, ambulance, soucoupe, corne de brume, sonar, radio, fanfare, cor, boîte à musique, harpe, clochettes, robot, martien, grelots, air de Noël, tambour et os. Le chien robot mélange un aboiement (dog_bark) et des bips. Instruments : FluidR3 GM (Frank Wen, licence MIT).
+
+## Voix
+
+`voix.mp3` : voix de synthèse Piper « fr_FR siwis medium », créée à partir du corpus SIWIS (Université d'Édimbourg, CC BY 4.0), https://datashare.ed.ac.uk/handle/10283/2353.
+
+## Musiques
+
+Partitions et arrangements écrits pour le jeu. Noël reprend « Jingle Bells » (J. Pierpont, 1857) et « Deck the Halls » (air gallois traditionnel) ; Halloween reprend « Dans l'antre du roi de la montagne » (E. Grieg, 1875). Ces airs sont dans le domaine public.

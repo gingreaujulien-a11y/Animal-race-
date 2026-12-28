@@ -4,8 +4,14 @@ Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
 
 - 1 à 5 joueurs, avec prénom et petit monstre
 - Joueurs enregistrés : on retrouve en un geste ceux qui ont déjà joué
-- Chaque joueur choisit son concurrent parmi (nombre de joueurs + 1) ; seuls ceux des joueurs courent
-- 13 mondes, 267 concurrents, chacun avec sa propre animation
+- Chaque joueur choisit son concurrent parmi six ; seuls ceux des joueurs courent
+- Un gros bouton par joueur en bas de l'écran : le boost ; les jauges sont en haut (trois jauges entières au plus par course, la jauge se recharge petit à petit)
+- Obstacles : le bouton sert seulement à sauter
+- Descente à ski : vue de haut en bas, deux flèches par joueur pour passer les portes à gauche ou à droite
+- Relais et triathlon : une seule longue course dont le décor change ; dans la zone de passage, le bouton passe le témoin ; en dehors, on est ralenti un moment
+- Courses spéciales : obstacles, descente à ski, relais, triathlon, espace, nuit
+- Noël (le village du père Noël, le royaume du pain d'épices) et Halloween (la forêt hantée, le village des citrouilles)
+- 21 mondes, 347 concurrents, chacun avec son animation ; les métiers existent au masculin et au féminin, à parité dans les choix
 - Quand on choisit un personnage, on entend son cri ou son bruit, puis son nom
 - Une musique d'accueil et une musique par monde
 - Des courses sur terre, à la ferme, dans les arbres, en mer, dans le ciel, au pays des contes, chez les dinosaures, chez les insectes et avec les animaux lents
@@ -39,8 +45,9 @@ Ouvrir `index.html` depuis l'app Fichiers ne fonctionne pas : l'aperçu n'exécu
 | `index.html` | Le jeu complet |
 | `manifest.json` | Nom, icônes et affichage plein écran |
 | `baloo2.woff2` | Police Baloo 2 (licence SIL OFL 1.1) |
-| `musique-*.mp3` | Musiques originales, instruments FluidR3 GM (Frank Wen, licence MIT) |
+| `musique-*.mp3` | Musiques originales ou arrangées d'airs du domaine public (Jingle Bells, Deck the Halls, Grieg), instruments FluidR3 GM (Frank Wen, licence MIT) |
 | `cris.mp3` | Cris et bruits des personnages (sources et licences dans `CREDITS.md`) |
+| `voix.mp3` | Noms et phrases enregistrés (voix Piper « siwis », corpus SIWIS, CC BY 4.0) |
 | `CREDITS.md` | Auteurs des sons |
 | `sw.js` | Fonctionnement sans connexion |
 | `apple-touch-icon.png` | Icône sur iPad et iPhone |
