@@ -5,14 +5,17 @@ Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
 - 1 à 5 joueurs, avec prénom et petit monstre
 - Joueurs enregistrés : on retrouve en un geste ceux qui ont déjà joué
 - Chaque joueur choisit son concurrent parmi six ; seuls ceux des joueurs courent
-- Un gros bouton par joueur en bas de l'écran : le boost ; les jauges sont en haut (trois jauges entières au plus par course, la jauge se recharge petit à petit)
+- Un gros bouton par joueur : le boost ; les jauges sont en haut (trois jauges entières au plus par course, la jauge se recharge petit à petit)
 - Obstacles : le bouton sert seulement à sauter
 - Descente à ski : vue de haut en bas, deux flèches par joueur pour passer les portes à gauche ou à droite
-- Relais et triathlon : une seule longue course dont le décor change ; dans la zone de passage, le bouton passe le témoin ; en dehors, on est ralenti un moment
+- Relais et triathlon : une seule longue course dont le décor change ; chaque joueur choisit en une fois une équipe de trois animaux ; dans la zone de passage, le bouton passe le témoin ; en dehors, on est ralenti un moment
+- Chaque joueur a son bouton devant lui : à gauche, en bas ou à droite de l'écran. On règle les places au début de la partie, ou avant une course avec « Changer de place »
 - Courses spéciales : obstacles, descente à ski, relais, triathlon, espace, nuit
 - Noël (le village du père Noël, le royaume du pain d'épices) et Halloween (la forêt hantée, le village des citrouilles)
 - 21 mondes, 347 concurrents, chacun avec son animation ; les métiers existent au masculin et au féminin, à parité dans les choix
-- Quand on choisit un personnage, on entend son cri ou son bruit, puis son nom
+- La première carte touchée par chaque joueur se présente : animation, cri ou bruit, puis nom ; les suivantes se sélectionnent simplement
+- 30 secondes au plus pour choisir, avec une alerte à 10 et à 5 secondes ; ensuite le jeu choisit
+- Écran figé : pas de zoom ni d'appui long, même avec plusieurs doigts
 - Une musique d'accueil et une musique par monde
 - Des courses sur terre, à la ferme, dans les arbres, en mer, dans le ciel, au pays des contes, chez les dinosaures, chez les insectes et avec les animaux lents
 - Points entre joueurs seulement : à 4 joueurs, 4, 3, 2 et 1 points dans leur ordre d'arrivée
