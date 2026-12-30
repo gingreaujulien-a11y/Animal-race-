@@ -54,7 +54,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #1668d8;outline-offse
 <p>Si c'est déjà le cas, fermez-le puis rouvrez-le. <code id="detail"></code></p></div>
 <script>
 // Code volontairement très simple : il doit marcher même si le reste du jeu échoue.
-window.onerror=function(m,f,l,c){var d=document.getElementById('detail');if(d&&!d.textContent)d.textContent='Détail technique : '+m+' (ligne '+l+', colonne '+c+', version 31) '+navigator.userAgent};
+window.onerror=function(m,f,l,c){var d=document.getElementById('detail');if(d&&!d.textContent)d.textContent='Détail technique : '+m+' (ligne '+l+', colonne '+c+', version 32) '+navigator.userAgent};
 </script>
 
 <style>
@@ -166,7 +166,7 @@ window.onerror=function(m,f,l,c){var d=document.getElementById('detail');if(d&&!
 .card{background:var(--paper);border-radius:26px;padding:8px 10px 12px;display:flex;flex-direction:column;position:relative;box-shadow:0 7px 0 #cf9500;text-align:left}
 .card.sel{box-shadow:0 0 0 7px var(--red)}
 .card.taken{background:#f3dfa8}
-.card{justify-content:space-evenly}
+.card{justify-content:space-evenly;cursor:pointer}
 .card>canvas{width:100%;flex:1 1 150px;min-height:130px;height:150px;max-height:340px;display:block;border-radius:18px;background:#dcefc4}
 .magie .card>canvas{background:#d9c8f3}.metier .card>canvas{background:#ffe0c2}.route .card>canvas{background:#d3d8e0}.flotte .card>canvas{background:#c4e9f7}.jardin .card>canvas{background:#cfe89a}.lent .card>canvas{background:#d5e6b8}.arbre .card>canvas{background:#c4e8b4}.mer .card>canvas{background:#4fb4d2}.espace .card>canvas{background:#2f3580}.ski .card>canvas{background:#d9e8f7}.ciel .card>canvas{background:#8fd0f3}.nuit .card>canvas{background:#4a5a9c}.noel .card>canvas{background:#bfd6f2}.halloween .card>canvas{background:#d3b2e8}
 .card h2{font-size:clamp(18px,1.85vw,25px);min-height:2.1em;display:grid;align-content:center;text-align:center;margin:2px 0 8px;overflow-wrap:anywhere}
@@ -1543,14 +1543,14 @@ const av=i=>{const[c,e,t]=MO[i]||MO[0],s='#33200f';
 
 /* ───────── ÉTAT ───────── */
 const KEY='course-animaux-1';
-let S={n:2,p:[{n:'Joueur 1',a:0,s:0},{n:'Joueur 2',a:1,s:0},{n:'Joueur 3',a:2,s:0},{n:'Joueur 4',a:3,s:0},{n:'Joueur 5',a:4,s:0}],snd:1,last:{},env:-1,races:0,sac:[],voix:1,fin:{c:5},fini:0,mondes:null,vu:{},vuReg:{},ordre:null,amis:[],zik:1,faits:[],passe:{},place:null,v:31};
+let S={n:2,p:[{n:'Joueur 1',a:0,s:0},{n:'Joueur 2',a:1,s:0},{n:'Joueur 3',a:2,s:0},{n:'Joueur 4',a:3,s:0},{n:'Joueur 5',a:4,s:0}],snd:1,last:{},env:-1,races:0,sac:[],voix:1,fin:{c:5},fini:0,mondes:null,vu:{},vuReg:{},ordre:null,amis:[],zik:1,faits:[],passe:{},place:null,v:32};
 // joueurs déjà venus : retenus sur l'appareil, du plus récent au plus ancien
 const banal=n=>!n.trim()||/^joueur \d$/i.test(n.trim()),cle=n=>n.trim().toLowerCase();
 const retiens=(p,neuf)=>{if(banal(p.n))return;const i=S.amis.findIndex(q=>cle(q.n)===cle(p.n)),q=i>=0?S.amis.splice(i,1)[0]:{n:p.n.trim(),a:p.a};if(neuf)q.a=p.a;S.amis.unshift(q);S.amis.length=Math.min(S.amis.length,40)};
 const amisDepart=o=>{if(!Array.isArray(S.amis))S.amis=[];S.amis=S.amis.filter(q=>q&&typeof q.n==='string');if(!(o.v>=16))[...S.p].reverse().forEach(p=>retiens(p))};
 const load=o=>{if(o&&Array.isArray(o.p)&&o.p.length>=3){
   // anciennes sauvegardes à 3 joueurs : on ajoute les suivants avec un monstre encore libre
-  o={...o,p:[...o.p]};while(o.p.length<5)o.p.push({n:'Joueur '+(o.p.length+1),a:MO.findIndex((_,i)=>!o.p.some(p=>p.a===i)),s:0});S={...S,...o};if(Array.isArray(S.last))S.last={};if(!Array.isArray(S.sac)||!(o.v>=10))S.sac=[...shuffle(['terre','ferme','arbre','mer','ciel']),'magie'];if(!(o.v>=14)&&!S.sac.includes('dino'))S.sac=[...S.sac,'dino'];if(!(o.v>=16))S.sac=[...S.sac,...shuffle(['insecte','lent'])];if(!(o.v>=20))S.sac=[];if(!Array.isArray(S.faits))S.faits=[];if(!S.passe||typeof S.passe!=='object')S.passe={};if(!(o.v>=21))S.sac=[];S.v=31;amisDepart(o);if(!Array.isArray(S.mondes)||!S.mondes.length)S.mondes=null;if(!S.vuReg)S.vuReg={};if(!S.vu)S.vu={};
+  o={...o,p:[...o.p]};while(o.p.length<5)o.p.push({n:'Joueur '+(o.p.length+1),a:MO.findIndex((_,i)=>!o.p.some(p=>p.a===i)),s:0});S={...S,...o};if(Array.isArray(S.last))S.last={};if(!Array.isArray(S.sac)||!(o.v>=10))S.sac=[...shuffle(['terre','ferme','arbre','mer','ciel']),'magie'];if(!(o.v>=14)&&!S.sac.includes('dino'))S.sac=[...S.sac,'dino'];if(!(o.v>=16))S.sac=[...S.sac,...shuffle(['insecte','lent'])];if(!(o.v>=20))S.sac=[];if(!Array.isArray(S.faits))S.faits=[];if(!S.passe||typeof S.passe!=='object')S.passe={};if(!(o.v>=21))S.sac=[];S.v=32;amisDepart(o);if(!Array.isArray(S.mondes)||!S.mondes.length)S.mondes=null;if(!S.vuReg)S.vuReg={};if(!S.vu)S.vu={};
   // une partie dure de 1 à 10 courses ; une ancienne partie sans limite continue si elle peut encore tenir dans les 10
   {const c=clamp(Math.round(+(S.fin&&S.fin.c))||5,1,10);S.fin={c};if(!(o.v>=17)){if(S.fini||S.races>=10){S.races=0;S.fini=0;S.p.forEach(p=>p.s=0)}else if(S.races>=c)S.fin.c=S.races+1}}}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
@@ -2260,7 +2260,7 @@ for(const e of['resize','pageshow','orientationchange'])addEventListener(e,()=>{
   for(const n of['contextmenu','selectstart','dragstart'])document.addEventListener(n,e=>{if(!saisie(e.target instanceof Element?e.target:e.target.parentElement))non(e)});
   document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))non(e)},{passive:false});
   // deux appuis très rapprochés hors d'un bouton : c'est le geste qui agrandit la page
-  let t0=0;document.addEventListener('touchend',e=>{const t=e.timeStamp;if(t-t0<350&&!(e.target instanceof Element&&e.target.closest('button,input')))non(e);t0=t},{passive:false});
+  let t0=0;document.addEventListener('touchend',e=>{const t=e.timeStamp;if(t-t0<350&&!(e.target instanceof Element&&e.target.closest('button,input,.card')))non(e);t0=t},{passive:false});
   addEventListener('wheel',e=>{if(e.ctrlKey)non(e)},{passive:false});
   addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].includes(e.key))non(e)});
   // si la page a malgré tout été agrandie ou décalée, elle revient d'elle-même à sa taille
@@ -2858,9 +2858,9 @@ function ouvre(){const E=C.E;if(C.sp.length>1){C.teams=equipes();C.own=C.teams.m
   $('track').innerHTML=`<p>${multi?`${c.lieu==='triathlon'?'Triathlon':'Relais'} : ${E.map(e=>e.c.env.n).join(', puis ')}`:`${c.env.fm?'À':c.env.prep||'Dans'} ${c.env.n}, sur ${c.D.toLocaleString('fr-FR')} ${c.env.un||'mètres'}${c.obs?', avec '+c.obs.length+' obstacles':c.portes?', '+c.portes.length+' portes à passer':''}`}</p><div class="strip"><canvas></canvas></div><div class="key">${ks.map(([k,q])=>`<span><i class="sw" style="background:${colOf(q.env,k)[0]};box-shadow:inset 0 0 0 2px rgba(51,32,15,.2)"></i>${Math.round(q.p)} % ${T[k].n}</span>`).join('')}${pn.map(([i,q,p,n])=>`<span><i class="sw">${tri(i,q)}</i>${Math.round(p)} % ${n}</span>`).join('')}</div>`;
   strip($('track').querySelector('canvas'),multi?assemble(E.map(e=>({c:e.c}))):c);imposee=null;
   const vue=a=>()=>SOL(a.w)||a.w==='arbre'||c.env.ski?0:.35;
-  if(multi){$('cards').innerHTML=C.teams.map((_,i)=>`<button class="card" data-i="${i}" id="cd${i}">${membres(i).map(a=>`<span class="eq ${a.w}"><canvas></canvas><b>${a.n}</b></span>`).join('')}</button>`).join('');
+  if(multi){$('cards').innerHTML=C.teams.map((_,i)=>`<div role="button" tabindex="0" class="card" data-i="${i}" id="cd${i}">${membres(i).map(a=>`<div class="eq ${a.w}"><canvas></canvas><b>${a.n}</b></div>`).join('')}</div>`).join('');
     minis=C.teams.flatMap((_,i)=>{const L=$('cd'+i).querySelectorAll('canvas');return membres(i).map((a,j)=>({el:L[j],a,ph:i+j,run:vue(a)}))})}
-  else{$('cards').innerHTML=c.trio.map((a,i)=>`<button class="card" data-i="${i}" id="cd${i}"><canvas></canvas><h2>${a.n}</h2></button>`).join('');minis=c.trio.map((a,i)=>({el:$('cd'+i).querySelector('canvas'),a,ph:i,run:vue(a)}))}
+  else{$('cards').innerHTML=c.trio.map((a,i)=>`<div role="button" tabindex="0" class="card" data-i="${i}" id="cd${i}"><canvas></canvas><h2>${a.n}</h2></div>`).join('');minis=c.trio.map((a,i)=>({el:$('cd'+i).querySelector('canvas'),a,ph:i,run:vue(a)}))}
   if(multi)$('cards').querySelectorAll('.eq b').forEach(ajuste);
   turn()}
 // les animaux de l'équipe se présentent l'un après l'autre : petite animation, bruit bref, nom ; valider ou toucher une autre carte arrête tout
@@ -2883,10 +2883,16 @@ const prepare=()=>{if(C.pret)return C.pret;const I=C.own.map((_,i)=>i),P_=I.filt
   C.E.forEach((e,j)=>{const q={...e.c,trio:L.map(i=>e.c.trio[C.teams?C.teams[i][j]:i])};q.sc=scenario(q);e.pret={c:q,own:L.map(i=>C.own[i])}});return C.pret=C.E[0].pret};
 function paint(){const all=C.turn>=C.order.length;
   C.own.forEach((o,i)=>{const d=$('cd'+i);d.classList.toggle('sel',C.sel===i);d.classList.toggle('taken',o!=null);d.querySelector('.stamp')?.remove();if(o!=null){d.insertAdjacentHTML('beforeend',`<span class="stamp">${av(S.p[o].a)}<b class="qui">${esc(name(o))}</b></span>`)}});
-  if(all)$('cards').querySelectorAll('.qui').forEach(ajuste);
+  if(all)$('cards').querySelectorAll('.qui').forEach(ajuste);hauteurs();
   $('depart').innerHTML=all?`<button class="big avec" id="start">${ICO.drapeau}<span>C’est parti !</span></button>`+
 '<p class="astuce">'+(C.c.obs?'Appuie sur ton gros bouton pour sauter les obstacles !':C.c.portes?'Appuie à gauche ou à droite pour passer entre les drapeaux !':C.sp.length>1?'Dans la zone de passage, appuie sur ton bouton pour passer le témoin !':'Pendant la course, appuie sur ton gros bouton pour aller plus vite !')+'</p>':'';
   $('foot').innerHTML=(all?'':C.sel!=null?`<button class="big" id="ok">Je prends ${C.teams?'cette équipe':C.c.trio[C.sel].a} !</button>`:C.turn?'':'<p style="font-weight:700;font-size:22px">Touche une carte pour découvrir qui c’est</p>')+(C.turn?`<button class="alt avec" id="undo">${ICO.retour}<span>Revenir en arrière</span></button>`:'')}
+$('cards').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();e.target.click()}};
+// sécurité : si le navigateur donne une hauteur nulle à une vignette, on la fixe nous-mêmes
+function hauteurs(){const L=[...$('cards').querySelectorAll('.card')].filter(d=>d.offsetWidth);for(const d of L)for(const q of d.querySelectorAll('.eq,.card>canvas'))q.style.flex=q.style.height=q.style.width='';if(!L.length)return;
+  const G=$('cards').clientHeight,rang=new Set(L.map(d=>d.offsetLeft)).size,lignes=Math.ceil(L.length/Math.max(1,rang));
+  for(const d of L){const E=[...d.querySelectorAll('.eq')],V=E.length?E:[d.querySelector('canvas')];if(!V[0]||V[0].offsetHeight>=24&&V[0].offsetWidth>=24)continue;const c=getComputedStyle(d),col=c.flexDirection==='column',H=Math.max(d.clientHeight,(G-12*(lignes-1))/lignes)-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),t=d.querySelector('h2'),h=Math.floor(col?(H-7*(V.length-1)-(t?t.offsetHeight+8:0))/V.length:H);if(h>=20)for(const q of V){if(col){q.style.flex=`0 0 ${h}px`;q.style.width='100%'}q.style.height=h+'px'}}}
+addEventListener('resize',()=>{if(mode==='choose')setTimeout(hauteurs,120)});
 $('cards').onclick=e=>{const b=e.target.closest('.card');if(!b||C.turn>=C.order.length||tropTot())return;const i=+b.dataset.i;if(C.own[i]!=null||C.sel===i)return;C.sel=i;const p=C.order[C.turn],vu=C.vu.has(p);C.vu.add(p);if(vu){tone(440,0,.08,.08);paint();if(innerWidth<=640)$('foot').scrollIntoView({block:'end'});return}if(C.teams){presente(i);paint();if(innerWidth<=640)$('foot').scrollIntoView({block:'end'});return}const a=C.c.trio[i],voix=crie(a);if(!voix)tone(500+i*120);
   // chacun a son animation, toujours la même ; on peut valider sans attendre la fin
   if(minis[i]&&!calm.matches){minis.forEach(m=>m.g0=null);minis[i].g0=performance.now()/1000;if(!voix)for(const[q,f]of(GAG[a.id]||[])[2]||[])tone(f,q,.2,.1)}
@@ -2950,7 +2956,7 @@ const boot=d=>{load(d&&d.p?d:null);sndIcon();voxIcon();newDemo();home();$('souci
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
 // jeu hors connexion, une fois hébergé sur son propre site
 if('serviceWorker'in navigator&&!window.claude&&location.protocol==='https:'&&!/claude/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-if(location.hash==='#planche'){window.__t={JUM,VOIX,voixF:()=>voixF,pousse,EQ,PARITE,CRI,SONS,prets:()=>prets,piste:()=>piste,cris:()=>cris,crie,mode:()=>mode,A,simulate,newCourse,drawAnimal,H,Wd,S,ENV,choose,scenario,jouer:c=>{imposee=c;choose()},mus:()=>mus,cal:()=>Cal,pod:()=>Pod,ac:()=>ac,programme,raz,R:()=>R,minis:()=>minis,GAGS,GAG,prepare,mini,joueGag,C:()=>C,scenarioDe:c=>scenario(c),chr:v=>{if(v!=null&&Chr)Chr.r=v;return Chr&&{...Chr}},ouvrePlaces,places,Pl:()=>Pl,membres,ZT,saute,vire,temoin,etapes,groupe,W:()=>W,sac:v=>S.sac=v}}
+if(location.hash==='#planche'){window.__t={JUM,VOIX,voixF:()=>voixF,pousse,EQ,PARITE,CRI,SONS,prets:()=>prets,piste:()=>piste,cris:()=>cris,crie,mode:()=>mode,A,simulate,newCourse,drawAnimal,H,Wd,S,ENV,choose,scenario,jouer:c=>{imposee=c;choose()},mus:()=>mus,cal:()=>Cal,pod:()=>Pod,ac:()=>ac,programme,raz,R:()=>R,minis:()=>minis,GAGS,GAG,prepare,mini,joueGag,C:()=>C,scenarioDe:c=>scenario(c),hauteurs,chr:v=>{if(v!=null&&Chr)Chr.r=v;return Chr&&{...Chr}},ouvrePlaces,places,Pl:()=>Pl,membres,ZT,saute,vire,temoin,etapes,groupe,W:()=>W,sac:v=>S.sac=v}}
 })();
 </script>
 </body>
