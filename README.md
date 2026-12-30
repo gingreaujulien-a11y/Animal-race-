@@ -8,7 +8,7 @@ Un jeu de course d'animaux pour les enfants de 3 à 7 ans, pensé pour l'iPad.
 - Un gros bouton par joueur : le boost ; les jauges sont en haut (trois jauges entières au plus par course, la jauge se recharge petit à petit)
 - Obstacles : le bouton sert seulement à sauter
 - Descente à ski : vue de haut en bas, deux flèches par joueur pour passer les portes à gauche ou à droite
-- Relais et triathlon : une seule longue course dont le décor change ; chaque joueur choisit en une fois une équipe de trois animaux ; dans la zone de passage, le bouton passe le témoin ; en dehors, on est ralenti un moment
+- Relais et triathlon : une seule longue course dont le décor change ; chaque joueur choisit en une fois une équipe de trois animaux (une équipe par ligne en hauteur, par colonne en largeur : tout est visible sans défiler) ; dans la zone de passage, le bouton passe le témoin ; en dehors, on est ralenti un moment
 - Chaque joueur a son bouton devant lui : à gauche, en bas ou à droite de l'écran. On règle les places au début de la partie, ou avant une course avec « Changer de place »
 - Courses spéciales : obstacles, descente à ski, relais, triathlon, espace, nuit
 - Noël (le village du père Noël, le royaume du pain d'épices) et Halloween (la forêt hantée, le village des citrouilles)
